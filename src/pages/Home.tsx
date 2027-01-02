@@ -7,10 +7,8 @@ import { services } from '@/lib/services';
 import { CLINIC } from '@/lib/clinic';
 import TestimonialMarquee from '@/components/TestimonialMarquee';
 
-const HERO_IMG =
-  'https://images.pexels.com/photos/3884101/pexels-photo-3884101.jpeg?auto=compress&cs=tinysrgb&w=1200';
-const SMILE_IMG =
-  'https://images.pexels.com/photos/6627463/pexels-photo-6627463.jpeg?auto=compress&cs=tinysrgb&w=1200';
+const HERO_IMG = '/assets/aistudio/reception.webp';
+const CONSULT_IMG = '/assets/aistudio/consultation.webp';
 
 const STATS = [
   { value: '12k+', label: 'Healthy smiles' },
@@ -28,7 +26,7 @@ const DIFFERENT = [
   {
     icon: CreditCard,
     title: 'Prices before we begin',
-    text: 'Every treatment comes with a printed quote first. No surprises, no "we will see what insurance says" — and interest-free payment plans on anything over $500.',
+    text: 'Every treatment comes with a printed quote first. No surprises, no "we will see what insurance says" — and interest-free payment plans on anything over Rs 50,000.',
   },
   {
     icon: HeartPulse,
@@ -87,18 +85,18 @@ export default function Home() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-cream">
-        <div className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-teal/10 blur-3xl" />
-        <div className="pointer-events-none absolute top-1/2 -left-32 h-72 w-72 rounded-full bg-amber/10 blur-3xl" />
+      <section className="relative overflow-hidden bg-ivory">
+        <div className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-plum/10 blur-3xl" />
+        <div className="pointer-events-none absolute top-1/2 -left-32 h-72 w-72 rounded-full bg-champagne/10 blur-3xl" />
         <div className="container-x relative grid gap-12 py-12 sm:py-16 lg:grid-cols-2 lg:items-center lg:py-24">
           <motion.div variants={container} initial="hidden" animate="show">
             <motion.p variants={item} className="chip">
               <BadgeCheck className="h-3.5 w-3.5" /> Accepting new patients this week
             </motion.p>
             <motion.h1 variants={item} className="mt-5 font-display text-4xl font-semibold leading-[1.1] text-balance sm:text-5xl lg:text-6xl">
-              Dentistry that starts with <span className="text-teal">listening</span>, not lecturing.
+              Dentistry that starts with <span className="text-plum">listening</span>, not lecturing.
             </motion.h1>
-            <motion.p variants={item} className="mt-5 max-w-lg text-base leading-relaxed text-ink/70 sm:text-lg">
+            <motion.p variants={item} className="mt-5 max-w-lg text-base leading-relaxed text-charcoal/70 sm:text-lg">
               Margalla Dental Studio is a small, calm practice in Islamabad's F-7 Markaz. Same-week appointments, honest prices before we begin, and a team that is genuinely good with nervous patients.
             </motion.p>
             <motion.div variants={item} className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -109,8 +107,8 @@ export default function Home() {
                 Explore services <ArrowRight className="h-4 w-4" />
               </Link>
             </motion.div>
-            <motion.div variants={item} className="mt-8 flex items-center gap-3 text-sm text-ink/60">
-              <span className="flex text-amber">
+            <motion.div variants={item} className="mt-8 flex items-center gap-3 text-sm text-charcoal/60">
+              <span className="flex text-champagne">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="h-4 w-4 fill-current" />
                 ))}
@@ -125,16 +123,22 @@ export default function Home() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
             className="relative"
           >
-            <div className="overflow-hidden rounded-3xl border border-sand shadow-2xl shadow-ink/10">
-              <img src={HERO_IMG} alt="A dentist talking warmly with a patient" className="aspect-[4/3] w-full object-cover" loading="eager" />
+            <div className="overflow-hidden rounded-3xl border border-linen shadow-2xl shadow-charcoal/10">
+              <img
+                src={HERO_IMG}
+                alt="The modern reception and waiting lounge at Margalla Dental Studio"
+                className="aspect-[16/10] w-full object-cover"
+                loading="eager"
+                decoding="async"
+              />
             </div>
-            <div className="animate-float absolute -bottom-6 left-4 flex items-center gap-3 rounded-2xl border border-sand bg-white px-4 py-3 shadow-xl shadow-ink/10 sm:left-8">
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-teal/10 text-teal">
+            <div className="animate-float absolute -bottom-6 left-4 flex items-center gap-3 rounded-2xl border border-linen bg-white px-4 py-3 shadow-xl shadow-charcoal/10 sm:left-8">
+              <span className="grid h-10 w-10 place-items-center rounded-full bg-plum/10 text-plum">
                 <ShieldCheck className="h-5 w-5" />
               </span>
               <div>
                 <p className="text-sm font-bold">Late? Your visit is 50% off.</p>
-                <p className="text-xs text-ink/60">That is our on-time promise.</p>
+                <p className="text-xs text-charcoal/60">That is our on-time promise.</p>
               </div>
             </div>
           </motion.div>
@@ -142,15 +146,15 @@ export default function Home() {
       </section>
 
       {/* Stats */}
-      <section className="border-y border-sand bg-white">
+      <section className="border-y border-linen bg-white">
         <div className="container-x grid grid-cols-2 gap-6 py-10 sm:py-12 lg:grid-cols-4">
           {STATS.map((s) => (
             <div key={s.label} className="text-center">
-              <p className="flex items-center justify-center gap-1.5 font-display text-3xl font-semibold text-teal-dark sm:text-4xl">
+              <p className="flex items-center justify-center gap-1.5 font-display text-3xl font-semibold text-plum-dark sm:text-4xl">
                 {s.value}
-                {s.suffix === 'star' && <Star className="h-5 w-5 fill-amber text-amber" />}
+                {s.suffix === 'star' && <Star className="h-5 w-5 fill-champagne text-champagne" />}
               </p>
-              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-ink/55 sm:text-sm">{s.label}</p>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-charcoal/55 sm:text-sm">{s.label}</p>
             </div>
           ))}
         </div>
@@ -161,7 +165,7 @@ export default function Home() {
         <div className="mx-auto max-w-2xl text-center">
           <p className="chip">What we do</p>
           <h2 className="mt-4 font-display text-3xl font-semibold text-balance sm:text-4xl">Complete care, one familiar team</h2>
-          <p className="mt-3 text-ink/65">
+          <p className="mt-3 text-charcoal/65">
             From six-month checkups to full smile restorations — you see the same faces every time, and everything is planned under one roof.
           </p>
         </div>
@@ -176,7 +180,7 @@ export default function Home() {
             >
               <Link
                 to={`/services#${service.slug}`}
-                className="card group block h-full overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-ink/5"
+                className="card group block h-full overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-charcoal/5"
               >
                 <div className="relative overflow-hidden">
                   <img
@@ -184,17 +188,18 @@ export default function Home() {
                     alt={service.name}
                     className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                     loading="lazy"
+                    decoding="async"
                   />
-                  <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-teal-dark backdrop-blur-sm">
+                  <span className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-plum-dark backdrop-blur-sm">
                     From {service.priceFrom}
                   </span>
                 </div>
                 <div className="p-6">
                   <h3 className="flex items-center justify-between gap-2 text-lg font-bold">
                     {service.name}
-                    <ArrowRight className="h-4 w-4 shrink-0 text-teal transition-transform duration-300 group-hover:translate-x-1" />
+                    <ArrowRight className="h-4 w-4 shrink-0 text-plum transition-transform duration-300 group-hover:translate-x-1" />
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink/65">{service.tagline}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-charcoal/65">{service.tagline}</p>
                 </div>
               </Link>
             </motion.div>
@@ -208,10 +213,10 @@ export default function Home() {
       </section>
 
       {/* The difference */}
-      <section className="bg-teal-dark py-16 text-white sm:py-20">
+      <section className="bg-plum-dark py-16 text-white sm:py-20">
         <div className="container-x">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-teal-100">
+            <p className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-plum-100">
               Why Margalla
             </p>
             <h2 className="mt-4 font-display text-3xl font-semibold text-balance sm:text-4xl">Three promises we put in writing</h2>
@@ -226,11 +231,11 @@ export default function Home() {
                 transition={{ duration: 0.5, delay: i * 0.1 }}
                 className="rounded-2xl border border-white/15 bg-white/5 p-7 backdrop-blur-sm"
               >
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-teal text-white">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-plum text-white">
                   <d.icon className="h-6 w-6" />
                 </span>
                 <h3 className="mt-5 text-lg font-bold">{d.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-teal-100/85">{d.text}</p>
+                <p className="mt-2 text-sm leading-relaxed text-plum-100/85">{d.text}</p>
               </motion.div>
             ))}
           </div>
@@ -239,15 +244,21 @@ export default function Home() {
 
       {/* Story split */}
       <section className="container-x grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-2">
-        <div className="order-2 overflow-hidden rounded-3xl border border-sand shadow-xl shadow-ink/5 lg:order-1">
-          <img src={SMILE_IMG} alt="A parent helping a child brush their teeth at home" className="aspect-[4/3] w-full object-cover" loading="lazy" />
+        <div className="order-2 overflow-hidden rounded-3xl border border-linen shadow-xl shadow-charcoal/5 lg:order-1">
+          <img
+            src={CONSULT_IMG}
+            alt="A dentist walking a patient through a 3D dental treatment plan on screen at Margalla Dental Studio"
+            className="aspect-[16/10] w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <div className="order-1 lg:order-2">
           <p className="chip">Our philosophy</p>
           <h2 className="mt-4 font-display text-3xl font-semibold text-balance sm:text-4xl">
             Built around the two sentences we hear most in Islamabad
           </h2>
-          <p className="mt-5 leading-relaxed text-ink/70">
+          <p className="mt-5 leading-relaxed text-charcoal/70">
             "I'm scared of the dentist." And "I didn't know it would cost that much." Nearly everything about our studio — the longer appointment slots, the quotes before treatment, the stop signal, the quiet equipment — exists because of those two sentences.
           </p>
           <ul className="mt-6 space-y-3.5">
@@ -255,10 +266,10 @@ export default function Home() {
               'Treatment plans in plain language, on screen, always',
               'Interest-free installment plans on treatment over Rs 50,000',
               'A Rs 2,500/month plan for uninsured patients',
-              'Same emergency slots held open every single day',
+              'Same-day emergency slots held open every single day',
             ].map((point) => (
               <li key={point} className="flex items-start gap-3 text-sm font-medium">
-                <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-teal/15 text-teal-dark">
+                <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-plum/15 text-plum-dark">
                   <BadgeCheck className="h-3.5 w-3.5" />
                 </span>
                 {point}
@@ -286,11 +297,11 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="relative rounded-2xl border border-sand bg-cream p-7"
+                className="relative rounded-2xl border border-linen bg-ivory p-7"
               >
-                <span className="font-display text-5xl font-semibold text-teal/25">{step.num}</span>
+                <span className="font-display text-5xl font-semibold text-plum/25">{step.num}</span>
                 <h3 className="mt-3 text-lg font-bold">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink/65">{step.text}</p>
+                <p className="mt-2 text-sm leading-relaxed text-charcoal/65">{step.text}</p>
               </motion.div>
             ))}
           </div>
@@ -303,7 +314,7 @@ export default function Home() {
           <div className="mx-auto max-w-2xl text-center">
             <p className="chip justify-center">Kind words</p>
             <h2 className="mt-4 font-display text-3xl font-semibold text-balance sm:text-4xl">What Islamabad says about us</h2>
-            <p className="mt-3 text-sm text-ink/65">Hover to pause and read.</p>
+            <p className="mt-3 text-sm text-charcoal/65">Hover to pause and read.</p>
           </div>
         </div>
         <div className="mt-10">
@@ -317,20 +328,20 @@ export default function Home() {
           <div>
             <p className="chip">Good to know</p>
             <h2 className="mt-4 font-display text-3xl font-semibold text-balance sm:text-4xl">Questions we hear every week</h2>
-            <p className="mt-4 text-sm leading-relaxed text-ink/65">
+            <p className="mt-4 text-sm leading-relaxed text-charcoal/65">
               Something else on your mind? Call us at {CLINIC.phone} or send a message — a human answers, usually within the hour.
             </p>
           </div>
           <div className="lg:col-span-2">
             {FAQS.map((faq, i) => (
-              <details key={faq.q} className="group border-b border-sand py-5" open={i === 0}>
+              <details key={faq.q} className="group border-b border-linen py-5" open={i === 0}>
                 <summary className="flex cursor-pointer items-center justify-between gap-4 text-left font-semibold marker:content-none">
                   {faq.q}
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-sand text-teal-dark transition-transform duration-300 group-open:rotate-45">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-linen text-plum-dark transition-transform duration-300 group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <p className="mt-3 text-sm leading-relaxed text-ink/70">{faq.a}</p>
+                <p className="mt-3 text-sm leading-relaxed text-charcoal/70">{faq.a}</p>
               </details>
             ))}
           </div>

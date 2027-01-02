@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CalendarCheck, ChevronRight, Clock, Mail, MapPin, Menu, Phone, X } from 'lucide-react';
@@ -12,8 +12,12 @@ function Header() {
 
   const close = () => setOpen(false);
 
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-sand/70 bg-cream/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-linen/70 bg-ivory/90 backdrop-blur-md">
       <TopBar />
       <div className="container-x flex items-center justify-between py-3">
         <Link to="/" onClick={close} aria-label="Margalla Dental Studio home">
@@ -27,7 +31,7 @@ function Header() {
               to={link.to}
               className={({ isActive }) =>
                 `rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-                  isActive ? 'bg-teal/10 text-teal-dark' : 'text-ink/70 hover:bg-teal/5 hover:text-ink'
+                  isActive ? 'bg-plum/10 text-plum-dark' : 'text-charcoal/70 hover:bg-plum/5 hover:text-charcoal'
                 }`
               }
             >
@@ -42,7 +46,7 @@ function Header() {
           </Link>
           <button
             onClick={() => setOpen(!open)}
-            className="grid h-11 w-11 place-items-center rounded-xl border border-sand bg-white text-ink lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-xl border border-linen bg-white text-charcoal lg:hidden"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
           >
@@ -54,12 +58,12 @@ function Header() {
       <AnimatePresence>
         {open && (
           <motion.div
-            key={pathname}
+            key="mobile-menu"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="overflow-hidden border-t border-sand/70 bg-cream lg:hidden"
+            className="overflow-hidden border-t border-linen/70 bg-ivory lg:hidden"
           >
             <nav className="container-x flex flex-col gap-1 py-4" aria-label="Mobile navigation">
               {NAV_LINKS.map((link) => (
@@ -69,7 +73,7 @@ function Header() {
                   onClick={close}
                   className={({ isActive }) =>
                     `flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-semibold transition-colors ${
-                      isActive ? 'bg-teal/10 text-teal-dark' : 'text-ink/80 hover:bg-teal/5'
+                      isActive ? 'bg-plum/10 text-plum-dark' : 'text-charcoal/80 hover:bg-plum/5'
                     }`
                   }
                 >
@@ -93,7 +97,7 @@ function Header() {
 
 function Footer() {
   return (
-    <footer className="bg-ink text-white/75">
+    <footer className="bg-charcoal text-white/75">
       <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="[&_span]:text-white">
@@ -103,7 +107,7 @@ function Footer() {
             A small, calm dental studio in the heart of Islamabad, where modern technology meets old-fashioned listening.
           </p>
           <p className="mt-4 flex items-start gap-2 text-sm">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" />
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-plum-300" />
             {CLINIC.address}
           </p>
         </div>
@@ -113,7 +117,7 @@ function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm">
             {NAV_LINKS.map((link) => (
               <li key={link.to}>
-                <Link to={link.to} className="transition-colors hover:text-teal-300">
+                <Link to={link.to} className="transition-colors hover:text-plum-300">
                   {link.label}
                 </Link>
               </li>
@@ -137,17 +141,17 @@ function Footer() {
           <h3 className="text-sm font-semibold uppercase tracking-wider text-white">Get in touch</h3>
           <ul className="mt-4 space-y-3 text-sm">
             <li>
-              <a href={CLINIC.phoneHref} className="flex items-center gap-2 transition-colors hover:text-teal-300">
-                <Phone className="h-4 w-4 text-teal-300" /> {CLINIC.phone}
+              <a href={CLINIC.phoneHref} className="flex items-center gap-2 transition-colors hover:text-plum-300">
+                <Phone className="h-4 w-4 text-plum-300" /> {CLINIC.phone}
               </a>
             </li>
             <li>
-              <a href={`mailto:${CLINIC.email}`} className="flex items-center gap-2 transition-colors hover:text-teal-300">
-                <Mail className="h-4 w-4 text-teal-300" /> {CLINIC.email}
+              <a href={`mailto:${CLINIC.email}`} className="flex items-center gap-2 transition-colors hover:text-plum-300">
+                <Mail className="h-4 w-4 text-plum-300" /> {CLINIC.email}
               </a>
             </li>
             <li className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-teal-300" /> Emergencies seen same-day
+              <Clock className="h-4 w-4 text-plum-300" /> Emergencies seen same-day
             </li>
           </ul>
         </div>
@@ -162,7 +166,7 @@ function Footer() {
               href="https://nexbeck.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-teal-300 underline decoration-teal-300/40 underline-offset-2 transition-colors hover:text-white"
+              className="font-semibold text-plum-300 underline decoration-plum-300/40 underline-offset-2 transition-colors hover:text-white"
             >
               Nexbeck
             </a>

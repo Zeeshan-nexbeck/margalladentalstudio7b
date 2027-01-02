@@ -13,11 +13,11 @@ export default function ScrollTop() {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
         }
-        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        window.scrollTo({ top: 0, behavior: 'instant' });
       });
       return;
     }
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname, hash]);
 
   return null;

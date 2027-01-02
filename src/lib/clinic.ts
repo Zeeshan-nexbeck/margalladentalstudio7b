@@ -1,6 +1,5 @@
 export const CLINIC = {
   name: 'Margalla Dental Studio',
-  shortName: 'Margalla Dental',
   phone: '+92 51 261 4480',
   phoneHref: 'tel:+92512614480',
   email: 'care@margalladental.example',
