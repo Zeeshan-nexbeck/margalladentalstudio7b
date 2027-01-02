@@ -27,7 +27,7 @@
     @apply inline-flex items-center justify-center gap-2 rounded-full bg-plum px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-plum/25 transition-all duration-300 hover:bg-plum-dark hover:shadow-plum/35 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-2;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-linen bg-white/80 px-6 py-3.5 text-sm font-semibold text-charcoal transition-all duration-300 hover:border-plum/40 hover:bg-white active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-2;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-linen bg-surface/80 px-6 py-3.5 text-sm font-semibold text-charcoal transition-all duration-300 hover:border-plum/40 hover:bg-surface active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-2;
   }
   .chip {
     @apply inline-flex items-center gap-1.5 rounded-full border border-plum/15 bg-plum/5 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-plum-dark;
@@ -36,10 +36,10 @@
     @apply mb-1.5 block text-sm font-semibold text-charcoal;
   }
   .field {
-    @apply w-full rounded-xl border border-linen bg-white px-4 py-3 text-[15px] text-charcoal placeholder:text-charcoal/35 outline-none transition-all duration-200 focus:border-plum focus:ring-4 focus:ring-plum/15;
+    @apply w-full rounded-xl border border-linen bg-ivory px-4 py-3 text-[15px] text-charcoal placeholder:text-charcoal/35 outline-none transition-all duration-200 focus:border-plum focus:ring-4 focus:ring-plum/15;
   }
   .card {
-    @apply rounded-2xl border border-linen bg-white shadow-sm;
+    @apply rounded-2xl border border-linen bg-surface shadow-sm;
   }
 }
 

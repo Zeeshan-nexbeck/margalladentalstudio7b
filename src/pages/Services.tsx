@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import {
-  Anchor, ArrowRight, Baby, Check, Clock, CreditCard, Phone, ShieldCheck, Siren, Smile, Sparkles, Stethoscope,
+  Anchor, ArrowRight, Baby, Check, Clock, CreditCard, Droplets, HeartPulse, Phone, ShieldCheck, ShieldPlus, Siren, Smile, Sparkles, Stethoscope,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { services } from '@/lib/services';
@@ -13,6 +13,9 @@ const ICONS: Record<string, typeof Stethoscope> = {
   smile: Smile,
   siren: Siren,
   baby: Baby,
+  'heart-pulse': HeartPulse,
+  droplets: Droplets,
+  'shield-plus': ShieldPlus,
 };
 
 const TECH = [
@@ -120,7 +123,7 @@ export default function Services() {
         })}
       </section>
 
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-surface py-16 sm:py-20">
         <div className="container-x">
           <div className="mx-auto max-w-2xl text-center">
             <p className="chip">Technology</p>

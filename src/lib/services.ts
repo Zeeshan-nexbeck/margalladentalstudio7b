@@ -76,4 +76,37 @@ export const services: Service[] = [
     priceFrom: 'Rs 2,000',
     image: 'https://images.pexels.com/photos/7800568/pexels-photo-7800568.jpeg?auto=compress&cs=tinysrgb&w=800&fm=webp&q=75',
   },
+  {
+    slug: 'root-canal',
+    name: 'Root Canal & Fillings',
+    icon: 'heart-pulse',
+    tagline: 'Save the natural tooth — without the dread',
+    description:
+      'Modern rotary instruments, generous numbing, and tooth-colored composite fillings let us repair decay and complete most root canals comfortably in a single calm visit. You feel pressure at most, never sharp pain.',
+    includes: ['Tooth-colored composite fillings', 'Single-visit rotary root canal therapy', 'Digital apex & depth accuracy', 'Protective crown planning when needed'],
+    priceFrom: 'Rs 12,000',
+    image: '/assets/images/service-root-canal.webp',
+  },
+  {
+    slug: 'gum-care',
+    name: 'Gum Care & Periodontics',
+    icon: 'droplets',
+    tagline: 'Strong smiles start with calm, healthy gums',
+    description:
+      'Bleeding, swollen, or receding gums are common and completely treatable. We use gentle deep cleaning and targeted gum therapy to halt inflammation early and keep the foundation around your teeth strong for life.',
+    includes: ['Deep scaling & root planing', 'Bleeding & swollen gum treatment', 'Pocket depth charting & tracking', 'Personalized periodontal maintenance'],
+    priceFrom: 'Rs 6,000',
+    image: '/assets/images/service-gum-care.webp',
+  },
+  {
+    slug: 'extractions',
+    name: 'Wisdom Teeth & Extractions',
+    icon: 'shield-plus',
+    tagline: 'Gentle removal and a clear recovery plan',
+    description:
+      'When a tooth cannot be saved or a wisdom tooth causes crowding or pain, we map its exact position on a panoramic scan first. Careful numbing, minimal trauma, and written aftercare make recovery straightforward.',
+    includes: ['Panoramic X-ray mapping beforehand', 'Simple & surgical tooth extractions', 'Impacted wisdom tooth removal', 'Written aftercare & follow-up check'],
+    priceFrom: 'Rs 5,000',
+    image: '/assets/images/service-extractions.webp',
+  },
 ];

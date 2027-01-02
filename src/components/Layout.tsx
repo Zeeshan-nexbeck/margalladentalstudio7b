@@ -46,7 +46,7 @@ function Header() {
           </Link>
           <button
             onClick={() => setOpen(!open)}
-            className="grid h-11 w-11 place-items-center rounded-xl border border-linen bg-white text-charcoal lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-xl border border-linen bg-surface text-charcoal lg:hidden"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
           >

@@ -132,7 +132,7 @@ export default function Home() {
                 decoding="async"
               />
             </div>
-            <div className="animate-float absolute -bottom-6 left-4 flex items-center gap-3 rounded-2xl border border-linen bg-white px-4 py-3 shadow-xl shadow-charcoal/10 sm:left-8">
+            <div className="animate-float absolute -bottom-6 left-4 flex items-center gap-3 rounded-2xl border border-linen bg-surface px-4 py-3 shadow-xl shadow-charcoal/10 sm:left-8">
               <span className="grid h-10 w-10 place-items-center rounded-full bg-plum/10 text-plum">
                 <ShieldCheck className="h-5 w-5" />
               </span>
@@ -146,7 +146,7 @@ export default function Home() {
       </section>
 
       {/* Stats */}
-      <section className="border-y border-linen bg-white">
+      <section className="border-y border-linen bg-surface">
         <div className="container-x grid grid-cols-2 gap-6 py-10 sm:py-12 lg:grid-cols-4">
           {STATS.map((s) => (
             <div key={s.label} className="text-center">
@@ -190,7 +190,7 @@ export default function Home() {
                     loading="lazy"
                     decoding="async"
                   />
-                  <span className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-plum-dark backdrop-blur-sm">
+                  <span className="absolute bottom-3 left-3 rounded-full bg-surface/95 px-3 py-1 text-xs font-semibold text-plum-dark backdrop-blur-sm">
                     From {service.priceFrom}
                   </span>
                 </div>
@@ -283,7 +283,7 @@ export default function Home() {
       </section>
 
       {/* Steps */}
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-surface py-16 sm:py-20">
         <div className="container-x">
           <div className="mx-auto max-w-2xl text-center">
             <p className="chip">How it works</p>
@@ -323,7 +323,7 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-surface py-16 sm:py-20">
         <div className="container-x grid gap-10 lg:grid-cols-3">
           <div>
             <p className="chip">Good to know</p>

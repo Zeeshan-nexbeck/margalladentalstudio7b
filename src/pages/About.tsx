@@ -89,7 +89,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-surface py-16 sm:py-20">
         <div className="container-x">
           <div className="mx-auto max-w-2xl text-center">
             <p className="chip">What we believe</p>

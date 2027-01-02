@@ -51,7 +51,7 @@ export function CallToActionBand() {
           <p className="mt-1 text-sm text-plum-100/90">Same-week appointments, honest pricing, zero lectures.</p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <NavLink to="/contact" className="btn-primary bg-white !text-plum-dark shadow-none hover:bg-plum-50">
+          <NavLink to="/contact" className="btn-primary bg-ivory !text-plum-dark shadow-none hover:bg-surface">
             <CalendarCheck className="h-4 w-4" /> Book a visit
           </NavLink>
           <a href={CLINIC.phoneHref} className="btn-ghost border-white/30 bg-transparent text-white hover:bg-white/10">
